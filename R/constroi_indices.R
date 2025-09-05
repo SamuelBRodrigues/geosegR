@@ -81,27 +81,40 @@ constroi_indices <- function(tabela_tratada, nivel_geografico){
   if(is.null(nivel_geografico)){
     tabela_estruturada <- tabela_tratada %>%
       dplyr::mutate(
-        CD_GEO = "0",
-        NM_GEO = "Brasil"
+        NV_GEO = "Brasil",
+        CD_REGIAO = NA,
+        NM_REGIAO = NA, 
+        CD_UF = NA, 
+        NM_UF = NA, 
+        CD_MUN = NA, 
+        NM_MUN_1 = NA
       )
+    geo = c("NV_GEO", "CD_REGIAO", "NM_REGIAO", "CD_UF", "NM_UF", "CD_MUN", "NM_MUN_1")
   } else{
     if(nivel_geografico == "MN"){
-      chave_geo = c("CD_MUN", "NM_MUN_1")
+      geo = c("CD_REGIAO", "NM_REGIAO", "CD_UF", "NM_UF", "CD_MUN", "NM_MUN_1")
     } else if(nivel_geografico == "RM"){
 
     } else if(nivel_geografico == "UF"){
-      chave_geo = c("CD_UF", "NM_UF")
+      geo = c("CD_REGIAO", "NM_REGIAO", "CD_UF", "NM_UF")
     } else if(nivel_geografico == "RG"){
-      chave_geo = c("CD_REGIAO", "NM_REGIAO")
+      geo = c("CD_REGIAO", "NM_REGIAO")
     }
+    chaves_geo <- c("CD_REGIAO", "NM_REGIAO", "CD_UF", "NM_UF", "CD_MUN", "NM_MUN_1")
+    def_geo <- setdiff(chaves_geo, geo)
+    
     tabela_estruturada <- tabela_tratada %>%
-      dplyr::rename(
-        CD_GEO = chave_geo[[1]],
-        NM_GEO = chave_geo[[2]]
+      dplyr::mutate(
+        NV_GEO = nivel_geografico
+      ) |> 
+      dplyr::mutate(
+        dplyr::across(
+          dplyr::all_of(def_geo),
+          ~ NA
+        )
       )
   }
 
-  geo = c("CD_GEO", "NM_GEO")
 
   tabela_metricas <- tabela_estruturada %>%
     dplyr::mutate(
@@ -215,7 +228,8 @@ constroi_indices <- function(tabela_tratada, nivel_geografico){
     ) %>%
     dplyr::slice_sample(n = 1, by = dplyr::all_of(geo)) %>%
     dplyr::select(
-      CD_GEO, NM_GEO, pop_total, pop_branca,
+      NV_GEO, CD_REGIAO, NM_REGIAO, CD_UF, NM_UF, CD_MUN, NM_MUN_1,
+      pop_total, pop_branca,
       # Raça/Cor
       pop_nao_branca, D_indice_nao_branca,
       pop_preta, D_indice_preta,
