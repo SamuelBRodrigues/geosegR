@@ -17,3 +17,5 @@ LazyData: true
 URL: https://github.com/SamuelBRodrigues/geosegR
 BugReports: https://github.com/SamuelBRodrigues/geosegR/issues
 RoxygenNote: 7.3.2
+Imports: 
+    magrittr
