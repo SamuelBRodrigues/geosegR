@@ -79,8 +79,8 @@ constroi_indices <- function(tabela_tratada, nivel_geografico){
 
 
   if(is.null(nivel_geografico)){
-    tabela_estruturada <- dataset %>%
-      mutate(
+    tabela_estruturada <- tabela_tratada %>%
+      dplyr::mutate(
         CD_GEO = "0",
         NM_GEO = "Brasil"
       )
@@ -94,7 +94,7 @@ constroi_indices <- function(tabela_tratada, nivel_geografico){
     } else if(nivel_geografico == "RG"){
       chave_geo = c("CD_REGIAO", "NM_REGIAO")
     }
-    tabela_estruturada <- dataset %>%
+    tabela_estruturada <- tabela_tratada %>%
       dplyr::rename(
         CD_GEO = chave_geo[[1]],
         NM_GEO = chave_geo[[2]]
