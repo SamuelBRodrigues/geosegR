@@ -17,42 +17,49 @@ constroi_indices(tabela_tratada, nivel_geografico)
 Uma tabela com os Índices de Duncan calculados para o nível geográfico
 passado na função. A tabela conta com as colunas:
 \describe{
- \item{CD_GEO}{Codigo da unidade do Nível Geográfico}
- \item{NM_GEO}{Nome da unidade do Nível Geográfico}
- \item{pop_total}{População Total da unidade do Nível Geográfico}
- \item{pop_branca}{População Total que declarou Raça/Cor Branca na unidade do Nível Geográfico}
- \item{pop_nao_branca}{População Total que declarou Raça/Cor Preta ou Pardo na unidade do Nível Geográfico}
- \item{D_indice_nao_branca}{Índice de Duncan calculado para população que declarou Raça/Cor Preta ou Pardo na unidade do Nível Geográfico}
- \item{pop_preta}{População Total que declarou Raça/Cor Preta da unidade no Nível Geográfico}
- \item{D_indice_nao_branca}{Índice de Duncan calculado para população que declarou Raça/Cor Preta na unidade do Nível Geográfico}
- \item{pop_pardo}{População Total que declarou Raça/Cor Pardo da unidade no Nível Geográfico}
- \item{D_indice_nao_branca}{Índice de Duncan calculado para população que declarou Raça/Cor Pardo na unidade do Nível Geográfico}
- \item{pop_indigena}{População Total que declarou Raça/Cor Indígena da unidade no Nível Geográfico}
- \item{D_indice_indigena}{Índice de Duncan calculado para população que declarou Raça/Cor Indígena na unidade do Nível Geográfico}
- \item{pop_amarelo}{População Total que declarou Raça/Cor Amarelo da unidade no Nível Geográfico}
- \item{D_indice_amarelo}{Índice de Duncan calculado para população que declarou Raça/Cor Amarelo na unidade do Nível Geográfico}
- \item{pop_homem_branca}{População Total que declarou Raça/Cor Branca e Sexo Masculino na unidade do Nível Geográfico}
- \item{pop_feminina_branca}{População Total que declarou Raça/Cor Branca e Sexo Feminino na unidade do Nível Geográfico}
- \item{pop_homem_nao_branca}{População Total que declarou Raça/Cor Preta ou Pardo e Sexo Masculino na unidade do Nível Geográfico}
- \item{pop_feminina_nao_branca}{População Total que declarou Raça/Cor Preta ou Pardo e Sexo Feminino na unidade do Nível Geográfico}
- \item{D_indice_homem_nao_branca}{Índice de Duncan calculado para população que declarou Raça/Cor Preta ou Pardo e Sexo Masculino na unidade do Nível Geográfico}
- \item{D_indice_feminina_nao_branca}{Índice de Duncan calculado para população que declarou Raça/Cor Preta ou Pardo e Sexo Feminino na unidade do Nível Geográfico}
- \item{pop_homem_preta}{População Total que declarou Raça/Cor Preta e Sexo Masculino na unidade do Nível Geográfico}
- \item{pop_feminina_preta}{População Total que declarou Raça/Cor Preta e Sexo Feminino na unidade do Nível Geográfico}
- \item{D_indice_homem_preta}{Índice de Duncan calculado para população que declarou Raça/Cor Preta e Sexo Masculino na unidade do Nível Geográfico}
- \item{D_indice_feminina_preta}{Índice de Duncan calculado para população que declarou Raça/Cor Preta e Sexo Feminino na unidade do Nível Geográfico}
- \item{pop_homem_parda}{População Total que declarou Raça/Cor Parda e Sexo Masculino na unidade do Nível Geográfico}
- \item{pop_feminina_parda}{População Total que declarou Raça/Cor Parda e Sexo Feminino na unidade do Nível Geográfico}
- \item{D_indice_homem_parda}{Índice de Duncan calculado para população que declarou Raça/Cor Parda e Sexo Masculino na unidade do Nível Geográfico}
- \item{D_indice_feminina_parda}{Índice de Duncan calculado para população que declarou Raça/Cor Parda e Sexo Feminino na unidade do Nível Geográfico}
- \item{pop_homem_indigena}{População Total que declarou Raça/Cor Indígena e Sexo Masculino na unidade do Nível Geográfico}
- \item{pop_feminina_indigena}{População Total que declarou Raça/Cor Indígena e Sexo Feminino na unidade do Nível Geográfico}
- \item{D_indice_homem_indigena}{Índice de Duncan calculado para população que declarou Raça/Cor Indígena e Sexo Masculino na unidade do Nível Geográfico}
- \item{D_indice_feminina_indigena}{Índice de Duncan calculado para população que declarou Raça/Cor Indígena e Sexo Feminino na unidade do Nível Geográfico}
- \item{pop_homem_amarela}{População Total que declarou Raça/Cor Amarelo e Sexo Masculino na unidade do Nível Geográfico}
- \item{pop_feminina_amarela}{População Total que declarou Raça/Cor Amarelo e Sexo Feminino na unidade do Nível Geográfico}
- \item{D_indice_homem_amarela}{Índice de Duncan calculado para população que declarou Raça/Cor Amarelo e Sexo Masculino na unidade do Nível Geográfico}
- \item{D_indice_feminina_amarela}{Índice de Duncan calculado para população que declarou Raça/Cor Amarelo e Sexo Feminino na unidade do Nível Geográfico}
+ \item{NV_GEO}{Nível Geográfico}
+ \item{CD_REGIAO}{Codigo da Região}
+ \item{NM_REGIAO}{Nome da Região}
+ \item{CD_UF}{Codigo da UF}
+ \item{NM_UF}{Nome da UF}
+ \item{CD_RM}{Codigo da Região Metropolitana}
+ \item{NM_RM}{Nome da Região Metropolitana}
+ \item{CD_MUN}{Codigo do Município}
+ \item{NM_MUN_1}{Nome do Município}
+ \item{pop_total}{População Total para o respectivo do Nível Geográfico}
+ \item{pop_branca}{População Total que declarou Raça/Cor Branca para o respectivo Nível Geográfico}
+ \item{pop_nao_branca}{População Total que declarou Raça/Cor Preta ou Pardo para o respectivo Nível Geográfico}
+ \item{D_indice_nao_branca}{Índice de Duncan calculado para população que declarou Raça/Cor Preta ou Pardo para o respectivo Nível Geográfico}
+ \item{pop_preta}{População Total que declarou Raça/Cor Preta para o respectivo no Nível Geográfico}
+ \item{D_indice_nao_branca}{Índice de Duncan calculado para população que declarou Raça/Cor Preta para o respectivo Nível Geográfico}
+ \item{pop_pardo}{População Total que declarou Raça/Cor Pardo para o respectivo no Nível Geográfico}
+ \item{D_indice_nao_branca}{Índice de Duncan calculado para população que declarou Raça/Cor Pardo para o respectivo Nível Geográfico}
+ \item{pop_indigena}{População Total que declarou Raça/Cor Indígena para o respectivo no Nível Geográfico}
+ \item{D_indice_indigena}{Índice de Duncan calculado para população que declarou Raça/Cor Indígena para o respectivo Nível Geográfico}
+ \item{pop_amarelo}{População Total que declarou Raça/Cor Amarelo para o respectivo no Nível Geográfico}
+ \item{D_indice_amarelo}{Índice de Duncan calculado para população que declarou Raça/Cor Amarelo para o respectivo Nível Geográfico}
+ \item{pop_homem_branca}{População Total que declarou Raça/Cor Branca e Sexo Masculino para o respectivo Nível Geográfico}
+ \item{pop_feminina_branca}{População Total que declarou Raça/Cor Branca e Sexo Feminino para o respectivo Nível Geográfico}
+ \item{pop_homem_nao_branca}{População Total que declarou Raça/Cor Preta ou Pardo e Sexo Masculino para o respectivo Nível Geográfico}
+ \item{pop_feminina_nao_branca}{População Total que declarou Raça/Cor Preta ou Pardo e Sexo Feminino para o respectivo Nível Geográfico}
+ \item{D_indice_homem_nao_branca}{Índice de Duncan calculado para população que declarou Raça/Cor Preta ou Pardo e Sexo Masculino para o respectivo Nível Geográfico}
+ \item{D_indice_feminina_nao_branca}{Índice de Duncan calculado para população que declarou Raça/Cor Preta ou Pardo e Sexo Feminino para o respectivo Nível Geográfico}
+ \item{pop_homem_preta}{População Total que declarou Raça/Cor Preta e Sexo Masculino para o respectivo Nível Geográfico}
+ \item{pop_feminina_preta}{População Total que declarou Raça/Cor Preta e Sexo Feminino para o respectivo Nível Geográfico}
+ \item{D_indice_homem_preta}{Índice de Duncan calculado para população que declarou Raça/Cor Preta e Sexo Masculino para o respectivo Nível Geográfico}
+ \item{D_indice_feminina_preta}{Índice de Duncan calculado para população que declarou Raça/Cor Preta e Sexo Feminino para o respectivo Nível Geográfico}
+ \item{pop_homem_parda}{População Total que declarou Raça/Cor Parda e Sexo Masculino para o respectivo Nível Geográfico}
+ \item{pop_feminina_parda}{População Total que declarou Raça/Cor Parda e Sexo Feminino para o respectivo Nível Geográfico}
+ \item{D_indice_homem_parda}{Índice de Duncan calculado para população que declarou Raça/Cor Parda e Sexo Masculino para o respectivo Nível Geográfico}
+ \item{D_indice_feminina_parda}{Índice de Duncan calculado para população que declarou Raça/Cor Parda e Sexo Feminino para o respectivo Nível Geográfico}
+ \item{pop_homem_indigena}{População Total que declarou Raça/Cor Indígena e Sexo Masculino para o respectivo Nível Geográfico}
+ \item{pop_feminina_indigena}{População Total que declarou Raça/Cor Indígena e Sexo Feminino para o respectivo Nível Geográfico}
+ \item{D_indice_homem_indigena}{Índice de Duncan calculado para população que declarou Raça/Cor Indígena e Sexo Masculino para o respectivo Nível Geográfico}
+ \item{D_indice_feminina_indigena}{Índice de Duncan calculado para população que declarou Raça/Cor Indígena e Sexo Feminino para o respectivo Nível Geográfico}
+ \item{pop_homem_amarela}{População Total que declarou Raça/Cor Amarelo e Sexo Masculino para o respectivo Nível Geográfico}
+ \item{pop_feminina_amarela}{População Total que declarou Raça/Cor Amarelo e Sexo Feminino para o respectivo Nível Geográfico}
+ \item{D_indice_homem_amarela}{Índice de Duncan calculado para população que declarou Raça/Cor Amarelo e Sexo Masculino para o respectivo Nível Geográfico}
+ \item{D_indice_feminina_amarela}{Índice de Duncan calculado para população que declarou Raça/Cor Amarelo e Sexo Feminino para o respectivo Nível Geográfico}
 }
 }
 \description{

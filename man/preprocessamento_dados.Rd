@@ -4,10 +4,12 @@
 \alias{preprocessamento_dados}
 \title{Preprocessamento dos Dados}
 \usage{
-preprocessamento_dados(dados_brutos)
+preprocessamento_dados(dados_brutos, dados_rm)
 }
 \arguments{
-\item{dados_brutos}{Dados bruto da base de Agregados do Setor Censitário}
+\item{dados_brutos}{Dados bruto da base de Agregados do Setor Censitário.}
+
+\item{dados_rm}{Dados contendo as Regiões Metropolitanas do Brasil.}
 }
 \value{
 Uma tabela com valores faltantes tratados e variáveis selecionadas.
@@ -19,7 +21,9 @@ das variáveis a partir dos dados brutos do Agregados do Setor Censitário.
 \examples{
 \dontrun{
   AgregadosSetorCensitario <- readr::read_csv("caminho/dos/dados/do/AgregadosSetorCensitário")
+  Composicao_RM_2024 <- readxl::read_xlsx("caminho/dos/dados/do/Composicao_RM_2024")
 
-  dados_tratados <- preprocessamento_dados(dados_brutos = AgregadosSetorCensitario)
+  dados_tratados <- preprocessamento_dados(dados_brutos = AgregadosSetorCensitario,
+                                           dados_rm = Composicao_RM_2024)
 }
 }

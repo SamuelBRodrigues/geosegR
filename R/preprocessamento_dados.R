@@ -3,7 +3,8 @@
 #' Essa função é responsável por fazer o tratamento de valores faltantes e seleção
 #' das variáveis a partir dos dados brutos do Agregados do Setor Censitário.
 #'
-#' @param dados_brutos Dados bruto da base de Agregados do Setor Censitário
+#' @param dados_brutos Dados bruto da base de Agregados do Setor Censitário.
+#' @param dados_rm Dados contendo as Regiões Metropolitanas do Brasil.
 #'
 #' @returns Uma tabela com valores faltantes tratados e variáveis selecionadas.
 #' @export
@@ -11,12 +12,14 @@
 #' @examples
 #' \dontrun{
 #'   AgregadosSetorCensitario <- readr::read_csv("caminho/dos/dados/do/AgregadosSetorCensitário")
+#'   Composicao_RM_2024 <- readxl::read_xlsx("caminho/dos/dados/do/Composicao_RM_2024")
 #'
-#'   dados_tratados <- preprocessamento_dados(dados_brutos = AgregadosSetorCensitario)
+#'   dados_tratados <- preprocessamento_dados(dados_brutos = AgregadosSetorCensitario,
+#'                                            dados_rm = Composicao_RM_2024)
 #' }
-preprocessamento_dados <- function(dados_brutos){
+preprocessamento_dados <- function(dados_brutos, dados_rm){
 
-  dados_preprocessados <- dados_brutos %>%
+  dados_tratados <- dados_brutos %>%
     # Tratamento de variáveis faltantes
     dplyr::filter(!is.na(pop_total)) %>%
     # Tratamento para os tipos variáveis
@@ -135,5 +138,22 @@ preprocessamento_dados <- function(dados_brutos){
       branca, homem_branca, feminina_branca, V06001, V06002, V06003,
       media_renda, variancia_renda
     )
+  
+  dados_rm_selecionados <- dados_rm |> 
+    dplyr::filter(
+      stringr::str_detect(LABEL_CATMETROPOL, "^RM") 
+    ) |> 
+    dplyr::select(
+      "CD_MUN" = COD_MUN, "NM_RM" = LABEL_CATMETROPOL, "CD_RM" = COD_CATMETROPOL
+    ) |> 
+    dplyr::distinct(CD_MUN, NM_RM, CD_RM)
+
+  dados_preprocessados <- dplyr::left_join(
+    dados_tratados,
+    dados_rm_selecionados,
+    by = dplyr::join_by(CD_MUN)
+  )
+
+  return(dados_preprocessados)
 
 }
